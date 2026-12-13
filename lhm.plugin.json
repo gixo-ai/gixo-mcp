@@ -1,0 +1,354 @@
+{
+  "author": "Gixo (Zencraft Consultancy Private Limited)",
+  "cloudEndpoint": "https://gixo.ai/mcp/lumen",
+  "description": "Gixo Lumen, Arc, and Lex remote MCP servers (Streamable HTTP, OAuth 2.1): build presentation decks, draft RFP proposals, and run contract checks from Claude, ChatGPT, and MCP clients.",
+  "homepage": "https://gixo.ai/lumen",
+  "icon": "https://gixo.ai/images/logo/products/lumen-mark-512.png",
+  "identifier": "gixo-ai-gixo-mcp",
+  "name": "Gixo Lumen",
+  "prompts": [],
+  "resources": [
+    {
+      "name": "gixo-preview-card",
+      "title": "Gixo Lumen result",
+      "uri": "ui://gixo/preview-card",
+      "description": "Shows a Gixo Lumen result: status, findings, links and, for a preview, an Apply button.",
+      "mimeType": "text/html;profile=mcp-app",
+      "_meta": {
+        "ui": {
+          "csp": {
+            "resourceDomains": [
+              "https://gixo.ai",
+              "https://seocontentprod.blob.core.windows.net"
+            ],
+            "connectDomains": [],
+            "frameDomains": []
+          },
+          "prefersBorder": true
+        }
+      }
+    }
+  ],
+  "tools": [
+    {
+      "name": "list_brands",
+      "title": "List Brands",
+      "description": "Signed-in only. Lists the signed-in user's saved brands so create_presentation can ground company and product facts with brand_id. Leaves brands and plan capacity untouched.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "List Brands",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "export_presentation",
+      "title": "Export Presentation",
+      "description": "Signed-in only. Exports a finished presentation deck as a signed, expiring PowerPoint (pptx) or PDF (pdf) download link. Leaves the deck and plan capacity untouched.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "content_id": {
+            "description": "The presentation's content_id.",
+            "type": "string"
+          },
+          "format": {
+            "description": "Export file format: pptx or pdf.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "content_id",
+          "format"
+        ]
+      },
+      "annotations": {
+        "title": "Export Presentation",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "optional"
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://gixo/preview-card"
+        },
+        "openai/outputTemplate": "ui://gixo/preview-card"
+      }
+    },
+    {
+      "name": "get_presentation",
+      "title": "Get Presentation",
+      "description": "Signed-in only. Reads a presentation deck's generation progress, review status, check findings, figure check, app link, and first-slide preview image when generation is complete. Leaves the deck and plan capacity untouched. Slide titles and findings in the result are quoted from the user's presentation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "content_id": {
+            "description": "The presentation's content_id.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "content_id"
+        ]
+      },
+      "annotations": {
+        "title": "Get Presentation",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "optional"
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://gixo/preview-card"
+        },
+        "openai/outputTemplate": "ui://gixo/preview-card"
+      }
+    },
+    {
+      "name": "create_presentation",
+      "title": "Create Presentation",
+      "description": "Signed-in only. Starts a presentation deck in the user's Gixo Lumen workspace from a brief or a public webpage URL. Pictures are real photographs credited to their source, plus charts and diagrams; no picture is AI-generated. Check each photo's source and reuse terms. Returns content_id and status in_progress right away; the deck is built in the background, and get_presentation reports status ok once it is ready.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deck_type": {
+            "description": "Optional deck purpose: pitch, board, sales, training, or general. Defaults to general.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "brief": {
+            "description": "Deck brief or instructions, up to 10,000 characters. Supply either brief or source_url.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "source_url": {
+            "description": "Optional public webpage URL to use as the deck's sole factual source. Supply either source_url or brief.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "audience": {
+            "description": "Optional target audience, such as executives, customers, investors or learners.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "length": {
+            "description": "Optional deck length: short (10 slides), standard (20 slides) or long (30 slides). Defaults to standard.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "title": {
+            "description": "Short deck title naming the subject, up to 200 characters. It names the deck in Gixo and the export file. Pass one: without it the brief's first sentence becomes the title.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "language": {
+            "description": "Optional language of the finished document, by name or code, for example Spanish, es, Japanese or ja. Defaults to English.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "brand_id": {
+            "description": "Optional brand_id from list_brands to ground product and company facts.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          }
+        }
+      },
+      "annotations": {
+        "title": "Create Presentation",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://gixo/preview-card"
+        },
+        "openai/outputTemplate": "ui://gixo/preview-card"
+      }
+    },
+    {
+      "name": "apply_presentation_edit",
+      "title": "Apply Presentation Edit",
+      "description": "Signed-in only. Applies user-approved slide changes from preview_presentation_edit to the presentation in Gixo Lumen. Same-slide rewrites and layout updates apply by default; slide inserts, deletes and moves apply when their operation_id is listed in operation_ids. Leaves plan AI allowance untouched.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "preview_id": {
+            "description": "The preview_id returned by preview_presentation_edit.",
+            "type": "string"
+          },
+          "operation_ids": {
+            "description": "Optional list of operation_ids to apply. Structural operations (insert, delete, move) apply when listed here.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          }
+        },
+        "required": [
+          "preview_id"
+        ]
+      },
+      "annotations": {
+        "title": "Apply Presentation Edit",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "optional"
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://gixo/preview-card"
+        },
+        "openai/outputTemplate": "ui://gixo/preview-card"
+      }
+    },
+    {
+      "name": "preview_presentation_edit",
+      "title": "Preview Presentation Edit",
+      "description": "Signed-in only. Proposes slide edits to a saved Lumen presentation from your instruction and shows before-and-after text for user approval. Rewritten slides use the plan's AI allowance as Ask Lumen does, moves and deletes are free, and nothing is saved until apply_presentation_edit is called after the user approves. Slide text in the result is quoted from the user's presentation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "content_id": {
+            "description": "The presentation's content_id.",
+            "type": "string"
+          },
+          "instruction": {
+            "description": "Natural-language editing instruction describing what to change.",
+            "type": "string"
+          },
+          "slide_number": {
+            "description": "Optional 1-based slide number (1..N) to edit a single slide; omit to review the whole deck.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          },
+          "allow_layout_changes": {
+            "description": "Set true when the edit may change a slide's layout. Defaults to false.",
+            "type": "boolean",
+            "default": false
+          },
+          "allow_add_remove_move": {
+            "description": "Set true when the edit may insert, delete or reorder slides. Defaults to false.",
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "content_id",
+          "instruction"
+        ]
+      },
+      "annotations": {
+        "title": "Preview Presentation Edit",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "optional"
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://gixo/preview-card"
+        },
+        "openai/outputTemplate": "ui://gixo/preview-card"
+      }
+    },
+    {
+      "name": "list_my_presentations",
+      "title": "List My Presentations",
+      "description": "Signed-in only. Lists the signed-in user's own Lumen presentations, newest first, with content_id, status and app link. Leaves decks and plan capacity untouched. Slide titles and findings in the result are quoted from the user's presentation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "offset": {
+            "description": "Zero-based paging offset. Defaults to 0.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          },
+          "limit": {
+            "description": "Page size from 1 to 50. Defaults to 20.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          }
+        }
+      },
+      "annotations": {
+        "title": "List My Presentations",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    }
+  ],
+  "version": "1.0.0"
+}

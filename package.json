@@ -1,0 +1,12 @@
+{
+  "name": "gixo-mcp",
+  "version": "1.0.0",
+  "description": "Gixo Lumen, Arc, and Lex remote MCP servers (Streamable HTTP, OAuth 2.1): build presentation decks, draft RFP proposals, and run contract checks from Claude, ChatGPT, and MCP clients.",
+  "homepage": "https://gixo.ai/docs/mcp/lumen",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gixo-ai/gixo-mcp.git"
+  },
+  "author": "Gixo (Zencraft Consultancy Private Limited)",
+  "license": "MIT"
+}
