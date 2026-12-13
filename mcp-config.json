@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "gixo-lumen": {
+      "type": "http",
+      "url": "https://gixo.ai/mcp/lumen"
+    },
+    "gixo-arc": {
+      "type": "http",
+      "url": "https://gixo.ai/mcp/arc"
+    },
+    "gixo-lex": {
+      "type": "http",
+      "url": "https://gixo.ai/mcp/lex"
+    }
+  }
+}
