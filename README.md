@@ -93,3 +93,12 @@ Gixo also provides an asynchronous REST API (`v1`) for Enterprise workspaces:
 - **Trust Center:** [https://gixo.ai/trust](https://gixo.ai/trust)
 - **Privacy Policy:** [https://gixo.ai/privacy-policy](https://gixo.ai/privacy-policy)
 - **Support:** [https://gixo.ai/support](https://gixo.ai/support) · `support@gixo.ai`
+
+---
+
+## Official Profiles & Resources
+
+- **Official Link Hub:** [linktr.ee/gixo.ai](https://linktr.ee/gixo.ai)
+- **Product Overview Deck:** [Gixo Overview Flipbook (Heyzine)](https://heyzine.com/flip-book/d4261c4a8a.html)
+- **Whop Storefront (Free 14-Day Trial):** [whop.com/gixo](https://whop.com/gixo/) · [AI Workspaces Listing](https://whop.com/gixo/ai-workspaces/)
+- **Vendor & Product Profiles:** [TrustRadius](https://www.trustradius.com/vendors/gixo) · [SaaSHub (Gixo Lumen)](https://www.saashub.com/gixo-lumen) · [LinkedIn](https://www.linkedin.com/company/108664967/)
